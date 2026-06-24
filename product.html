@@ -145,7 +145,9 @@
   <div class="container reveal">
     <h2 id="product-cta-title">See it for yourself.</h2>
     <p>Join the waitlist for individual access, or reach out if you're evaluating H-Prime for a team.</p>
-    <form class="waitlist-form" data-fallback-email="waitlist@hprime.us" novalidate>
+    <!-- Submissions go to the external form service set in main.js (FORM_ENDPOINT).
+         No backend of our own and no email address involved. -->
+    <form class="waitlist-form" data-success="Thanks — you're on the list. We'll be in touch.">
       <div class="field">
         <label for="waitlist-email-product">Email address</label>
         <input type="email" id="waitlist-email-product" name="email" required placeholder="you@example.com" autocomplete="email" />
@@ -159,7 +161,7 @@
     </form>
     <p class="form-msg" role="status" aria-live="polite"></p>
     <p style="margin-top:24px;">
-      <a href="mailto:institutions@hprime.us?subject=H-Prime%20institutional%20enquiry" style="color:var(--accent);font-weight:500;text-decoration:none;">Evaluating for a team? Contact us →</a>
+      <a href="index.html#institutions" style="color:var(--accent);font-weight:500;text-decoration:none;">Evaluating for a team? Contact us →</a>
     </p>
   </div>
 </section>
@@ -172,7 +174,7 @@
     <div class="footer-right">
       <a href="index.html">Home</a>
       <a href="index.html#waitlist">Join the waitlist</a>
-      <a href="mailto:institutions@hprime.us?subject=H-Prime%20institutional%20enquiry">For institutions</a>
+      <a href="index.html#institutions">For institutions</a>
       <span>&copy; 2026 H-Prime</span>
     </div>
   </div>

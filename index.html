@@ -221,9 +221,9 @@
   <div class="container reveal">
     <h2 id="waitlist-title">See consensus before it forms.</h2>
     <p>Early access is opening to a limited number of traders and investment teams. Join the waitlist to be notified.</p>
-    <!-- Static site, no backend: submit currently falls back to a pre-filled email.
-         See main.js TODO(backend) to wire a real form endpoint. -->
-    <form class="waitlist-form" data-fallback-email="waitlist@hprime.us" novalidate>
+    <!-- Submissions go to the external form service set in main.js (FORM_ENDPOINT).
+         No backend of our own and no email address involved. -->
+    <form class="waitlist-form" data-success="Thanks — you're on the list. We'll be in touch.">
       <div class="field">
         <label for="waitlist-email">Email address</label>
         <input type="email" id="waitlist-email" name="email" required placeholder="you@example.com" autocomplete="email" />
@@ -249,13 +249,33 @@
     <div class="split">
       <div class="panel reveal">
         <h3>Institutional evaluation</h3>
-        <p>For funds, trading desks, and advisory firms exploring H-Prime at the team level. Reach out and we'll arrange a conversation.</p>
-        <a href="mailto:institutions@hprime.us?subject=H-Prime%20institutional%20enquiry" class="btn">
-          Contact our team
-          <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-            <path d="M3 7H11M11 7L7 3M11 7L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-          </svg>
-        </a>
+        <p>For funds, trading desks, and advisory firms exploring H-Prime at the team level. Tell us a little about your firm and we'll arrange a conversation.</p>
+        <!-- POSTs to INSTITUTIONS_ENDPOINT in main.js; no backend, no email address. -->
+        <form class="institution-form" data-success="Thanks — we've received your enquiry and will be in touch.">
+          <div class="field">
+            <label for="inst-name">Name</label>
+            <input type="text" id="inst-name" name="name" required autocomplete="name" />
+          </div>
+          <div class="field">
+            <label for="inst-email">Work email</label>
+            <input type="email" id="inst-email" name="email" required autocomplete="email" placeholder="you@firm.com" />
+          </div>
+          <div class="field">
+            <label for="inst-firm">Firm</label>
+            <input type="text" id="inst-firm" name="firm" required autocomplete="organization" />
+          </div>
+          <div class="field">
+            <label for="inst-message">How can we help?</label>
+            <textarea id="inst-message" name="message" rows="4"></textarea>
+          </div>
+          <button type="submit" class="btn">
+            Send enquiry
+            <svg class="arrow" width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M3 7H11M11 7L7 3M11 7L7 11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </form>
+        <p class="form-msg" role="status" aria-live="polite"></p>
       </div>
       <div class="panel alt-panel reveal">
         <h3>Individual traders</h3>
@@ -274,7 +294,7 @@
     <div class="footer-right">
       <a href="product.html">Product</a>
       <a href="#waitlist">Join the waitlist</a>
-      <a href="mailto:institutions@hprime.us?subject=H-Prime%20institutional%20enquiry">For institutions</a>
+      <a href="#institutions">For institutions</a>
       <span>&copy; 2026 H-Prime</span>
     </div>
   </div>

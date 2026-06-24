@@ -63,25 +63,81 @@
     });
   }
 
-  /* Waitlist capture.
-     NOTE: this is a static site with no backend. Until a real form endpoint is
-     wired up (see TODO below), submitting falls back to a pre-filled email so
-     signups still reach us. Replace the fallback with a POST to your chosen
-     form handler (e.g. a Formspree/Vercel Forms endpoint) when ready.
-     TODO(backend): set form `action` + method to a real endpoint and remove the
-     mailto fallback. */
-  document.querySelectorAll("form.waitlist-form").forEach(function (form) {
-    var msg = form.querySelector(".form-msg");
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var input = form.querySelector('input[type="email"]');
-      var email = input ? input.value.trim() : "";
-      if (!email) return; // native validation handles the empty/invalid case
-      var to = form.getAttribute("data-fallback-email") || "waitlist@hprime.us";
-      var subject = encodeURIComponent("H-Prime waitlist signup");
-      var body = encodeURIComponent("Please add me to the H-Prime waitlist.\n\nEmail: " + email);
-      window.location.href = "mailto:" + to + "?subject=" + subject + "&body=" + body;
-      if (msg) msg.textContent = "Opening your email app to confirm your spot…";
+  /* ----------------------------------------------------------------------
+     Form submission — waitlist + institutional enquiry.
+
+     This is a static site with no server of its own. Submissions are handled
+     by an external form service (e.g. Formspree or Vercel Forms).
+
+     >>> PASTE YOUR FORM ENDPOINT URL(S) BELOW WHEN THE SERVICE IS SET UP <<<
+     Replace the placeholder string(s) with the POST URL the service gives you
+     (for example "https://formspree.io/f/abcdwxyz"). You may point both at the
+     same endpoint, or keep them separate. Until a real URL is set, the forms
+     show a graceful confirmation and make NO network call and NO email attempt.
+     ---------------------------------------------------------------------- */
+  var FORM_ENDPOINT = "REPLACE_WITH_FORM_ENDPOINT"; // waitlist signups
+  var INSTITUTIONS_ENDPOINT = "REPLACE_WITH_FORM_ENDPOINT"; // institutional enquiries
+
+  function endpointReady(url) {
+    return typeof url === "string" && url.indexOf("REPLACE_WITH_") === -1 && url.indexOf("http") === 0;
+  }
+
+  function statusEl(form) {
+    // The status line lives next to the form, inside the same container/panel.
+    return form.parentNode ? form.parentNode.querySelector(".form-msg") : null;
+  }
+
+  function setMessage(form, text, isError) {
+    var msg = statusEl(form);
+    if (!msg) return;
+    msg.textContent = text;
+    msg.classList.toggle("form-msg--error", !!isError);
+    msg.classList.toggle("form-msg--success", !isError);
+  }
+
+  function showConfirmation(form) {
+    form.hidden = true;
+    setMessage(form, form.getAttribute("data-success") || "Thanks — we'll be in touch.", false);
+  }
+
+  function wireForm(selector, endpoint) {
+    document.querySelectorAll(selector).forEach(function (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        // Native validation (required / type=email) gates submission for a11y.
+        if (typeof form.checkValidity === "function" && !form.checkValidity()) {
+          if (typeof form.reportValidity === "function") form.reportValidity();
+          return;
+        }
+        if (!endpointReady(endpoint)) {
+          // No endpoint wired yet: confirm gracefully. No network call, no email.
+          showConfirmation(form);
+          return;
+        }
+        var submitBtn = form.querySelector('[type="submit"]');
+        if (submitBtn) submitBtn.disabled = true;
+        setMessage(form, "Sending…", false);
+        fetch(endpoint, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        })
+          .then(function (res) {
+            if (res.ok) {
+              showConfirmation(form);
+            } else {
+              if (submitBtn) submitBtn.disabled = false;
+              setMessage(form, "Something went wrong. Please try again.", true);
+            }
+          })
+          .catch(function () {
+            if (submitBtn) submitBtn.disabled = false;
+            setMessage(form, "Network error. Please try again.", true);
+          });
+      });
     });
-  });
+  }
+
+  wireForm("form.waitlist-form", FORM_ENDPOINT);
+  wireForm("form.institution-form", INSTITUTIONS_ENDPOINT);
 })();

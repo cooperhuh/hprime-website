@@ -440,6 +440,53 @@ h2 {
   color: var(--text-muted);
   min-height: 1.2em;
 }
+.form-msg--success {
+  color: var(--accent);
+  font-weight: 500;
+}
+.form-msg--error {
+  color: #b91c1c;
+  font-weight: 500;
+}
+
+/* Institutional enquiry form (stacked fields inside a panel) */
+.institution-form .field {
+  text-align: left;
+  margin-bottom: 16px;
+}
+.institution-form label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+.institution-form input,
+.institution-form textarea {
+  width: 100%;
+  padding: 13px 16px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--text);
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.15s ease;
+}
+.institution-form textarea {
+  min-height: 104px;
+  resize: vertical;
+  line-height: 1.6;
+}
+.institution-form input:focus,
+.institution-form textarea:focus {
+  border-color: var(--accent);
+  outline: none;
+}
+.institution-form .btn {
+  margin-top: 4px;
+}
 
 /* Institutions split */
 .split {

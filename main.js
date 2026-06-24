@@ -77,7 +77,7 @@
       var input = form.querySelector('input[type="email"]');
       var email = input ? input.value.trim() : "";
       if (!email) return; // native validation handles the empty/invalid case
-      var to = form.getAttribute("data-fallback-email") || "waitlist@h-prime.ai";
+      var to = form.getAttribute("data-fallback-email") || "waitlist@hprime.us";
       var subject = encodeURIComponent("H-Prime waitlist signup");
       var body = encodeURIComponent("Please add me to the H-Prime waitlist.\n\nEmail: " + email);
       window.location.href = "mailto:" + to + "?subject=" + subject + "&body=" + body;

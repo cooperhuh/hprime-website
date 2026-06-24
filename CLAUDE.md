@@ -30,7 +30,7 @@ Use a server (not `open index.html`) so relative paths and the favicon resolve l
 - **`.reveal` drives scroll-in animations** via an `IntersectionObserver` in `main.js` (adds `.visible`). New animated elements just need the class. Keep the `@media (prefers-reduced-motion: reduce)` fallback intact.
 - **Section `id`s and nav anchors are coupled.** Home sections use `#what`, `#how`, `#different`, `#built-for`, `#waitlist`, `#institutions`; `product.html` links back to them as `index.html#…`. Rename one, update the other (and the footer links).
 - **Mobile nav** is a hamburger disclosure (`#navToggle` toggles `nav.menu-open`) handled in `main.js`. Both pages share the same nav markup.
-- **Waitlist form has no backend.** Submitting falls back to a pre-filled `mailto:` (see the `TODO(backend)` in `main.js`). Wire a real form endpoint there before relying on it. Retail waitlist → `waitlist@h-prime.ai`; institutional contact → `institutions@h-prime.ai` (kept deliberately separate).
+- **Waitlist form has no backend.** Submitting falls back to a pre-filled `mailto:` (see the `TODO(backend)` in `main.js`). Wire a real form endpoint there before relying on it. Retail waitlist → `waitlist@hprime.us`; institutional contact → `institutions@hprime.us` (kept deliberately separate).
 - **Product screenshots** use an `onerror` placeholder: until the real PNG exists in `images/`, a labeled "Screenshot pending — <filename>" box shows instead of a broken image.
 - The only runtime external dependency is the **Inter** font from Google Fonts; the hero graphic is hand-authored inline SVG.
 
